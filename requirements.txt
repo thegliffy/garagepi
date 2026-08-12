@@ -1,0 +1,6 @@
+obd>=0.7.2
+bleak>=0.22.0
+PyYAML>=6.0.1
+pint>=0.24
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0

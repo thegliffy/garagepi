@@ -1,0 +1,50 @@
+# Copy to config.yaml and edit.
+
+presence:
+  # Bluetooth MAC of the OBD2 adapter (from bluetoothctl scan).
+  obd_mac: "AA:BB:CC:DD:EE:FF"
+  # Require this RSSI (dBm) or stronger for ~confirm_seconds before arrival.
+  # Calibrate: note RSSI in the stall vs on the street.
+  min_rssi: -70
+  confirm_seconds: 25
+  absent_seconds: 180
+  scan_interval_seconds: 5
+
+obd:
+  port: "/dev/rfcomm0"
+  # Extra seconds to wait for ECU answers after a drive.
+  timeout_seconds: 30
+  # Force custom commands even if not in supported_commands.
+  force_custom: true
+
+ohmmu:
+  enabled: true
+  # BLE MAC from: python -m garage_logger --scan-ble
+  mac: ""
+  timeout_seconds: 20
+
+alerts:
+  hv_soc_percent: 30
+  # Free push via https://ntfy.sh — set a private topic name.
+  ntfy_topic: ""
+  # Optional Telegram bot (leave empty to skip).
+  telegram_bot_token: ""
+  telegram_chat_id: ""
+
+store:
+  sqlite_path: "data/arrivals.db"
+
+# Push arrivals to garage-telemetry-api (Postgres behind FastAPI).
+sync:
+  enabled: false
+  base_url: "http://10.0.0.10:8120"
+  api_key: "garagepi-dev-key"
+  outbox_sqlite_path: "data/sync_outbox.db"
+  vehicle_name: "ioniq5"
+  device_id: "garagepi"
+
+app:
+  # After a successful arrival snapshot, ignore further triggers until absent.
+  one_snapshot_per_visit: true
+  # For bench testing without a car.
+  dry_run: false

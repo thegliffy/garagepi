@@ -1,0 +1,21 @@
+[Unit]
+Description=Ioniq 5 garage arrival logger
+After=network-online.target bluetooth.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change User / paths to match your Pi account and install dir.
+User=pi
+WorkingDirectory=/home/pi/garage-logger
+Environment=PYTHONUNBUFFERED=1
+# Replace AA:BB:CC:DD:EE:FF with presence.obd_mac from config.yaml.
+# Prefer a small helper script if bind fails when already bound.
+ExecStartPre=-/usr/bin/rfcomm release 0
+ExecStartPre=/usr/bin/rfcomm bind /dev/rfcomm0 AA:BB:CC:DD:EE:FF 1
+ExecStart=/home/pi/garage-logger/.venv/bin/python -m garage_logger
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
